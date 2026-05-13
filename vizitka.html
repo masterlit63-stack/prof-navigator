@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Павел Ежов — Эксперт по профориентации</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --accent: #7c3aed;
+    --accent2: #06b6d4;
+    --glow1: #a855f7;
+    --glow2: #22d3ee;
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --border: rgba(255,255,255,0.07);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+  }
+
+  html, body {
+    height: 100%;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 20%, rgba(124,58,237,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 35% at 80% 80%, rgba(6,182,212,0.10) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Floating particles */
+  .particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: var(--glow1);
+    opacity: 0;
+    animation: float var(--dur, 8s) var(--delay, 0s) infinite ease-in-out;
+  }
+  .particle:nth-child(even) { background: var(--glow2); }
+  @keyframes float {
+    0%   { transform: translateY(100vh) translateX(0); opacity: 0; }
+    10%  { opacity: 0.6; }
+    90%  { opacity: 0.3; }
+    100% { transform: translateY(-10vh) translateX(var(--drift, 30px)); opacity: 0; }
+  }
+
+  /* Card */
+  .card {
+    position: relative;
+    z-index: 1;
+    width: min(440px, 92vw);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 48px 40px 40px;
+    text-align: center;
+    box-shadow:
+      0 0 0 1px rgba(124,58,237,0.15),
+      0 24px 80px rgba(0,0,0,0.6),
+      0 0 60px rgba(124,58,237,0.06);
+    animation: cardIn 0.8s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(32px) scale(0.96); }
+    to   { opacity: 1; transform: translateY(0)   scale(1); }
+  }
+
+  /* Glowing top border */
+  .card::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 20%; right: 20%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--glow1), var(--glow2), transparent);
+    border-radius: 50%;
+    filter: blur(0.5px);
+    animation: borderPulse 3s ease-in-out infinite;
+  }
+  @keyframes borderPulse {
+    0%, 100% { opacity: 0.6; }
+    50%       { opacity: 1; }
+  }
+
+  /* Avatar */
+  .avatar-wrap {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 24px;
+  }
+  .avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -1px;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px rgba(124,58,237,0.3);
+    animation: avatarGlow 4s ease-in-out infinite;
+  }
+  @keyframes avatarGlow {
+    0%, 100% { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px rgba(124,58,237,0.3), 0 0 20px rgba(124,58,237,0.2); }
+    50%       { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px rgba(6,182,212,0.4),  0 0 30px rgba(6,182,212,0.3); }
+  }
+  .avatar-ring {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 1.5px solid transparent;
+    background: linear-gradient(var(--bg), var(--bg)) padding-box,
+                linear-gradient(135deg, var(--glow1), var(--glow2)) border-box;
+    animation: spin 6s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Name */
+  .name {
+    font-size: clamp(1.75rem, 6vw, 2.25rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #e2e8f0 20%, var(--glow1) 50%, var(--glow2) 80%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 20px rgba(168,85,247,0.35));
+    animation: nameShimmer 5s ease-in-out infinite;
+    background-size: 200% auto;
+  }
+  @keyframes nameShimmer {
+    0%, 100% { background-position: 0% center; }
+    50%       { background-position: 100% center; }
+  }
+
+  /* Role */
+  .role {
+    font-size: 0.9rem;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+    margin-bottom: 32px;
+    line-height: 1.5;
+  }
+  .role span {
+    display: inline-block;
+    background: rgba(124,58,237,0.12);
+    border: 1px solid rgba(124,58,237,0.25);
+    border-radius: 100px;
+    padding: 4px 14px;
+    font-size: 0.8rem;
+    color: #c4b5fd;
+    margin-top: 6px;
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 0 0 28px;
+  }
+
+  /* Social icons */
+  .socials {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    text-decoration: none;
+    transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1);
+    position: relative;
+    overflow: hidden;
+  }
+  .social-link::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--hover-bg, rgba(124,58,237,0.15));
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .social-link:hover {
+    transform: translateY(-4px) scale(1.08);
+    border-color: var(--hover-border, rgba(124,58,237,0.5));
+    color: var(--hover-color, var(--glow1));
+    box-shadow: 0 8px 24px var(--hover-shadow, rgba(124,58,237,0.25));
+  }
+  .social-link:hover::before { opacity: 1; }
+  .social-link svg { position: relative; z-index: 1; transition: color 0.25s; }
+
+  /* Telegram */
+  .social-link.tg {
+    --hover-bg: rgba(0,136,204,0.15);
+    --hover-border: rgba(0,136,204,0.5);
+    --hover-color: #38bdf8;
+    --hover-shadow: rgba(0,136,204,0.3);
+  }
+
+  /* Tooltip */
+  .social-link[data-tip] {
+    position: relative;
+  }
+  .social-link[data-tip]::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    background: rgba(15,15,15,0.95);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.72rem;
+    padding: 4px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s;
+  }
+  .social-link[data-tip]:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* CTA Button */
+  .btn-wrap {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+  }
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 15px 28px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--accent), #5b21b6);
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    box-shadow: 0 4px 20px rgba(124,58,237,0.35);
+    animation: btnPulse 3s ease-in-out infinite;
+  }
+  @keyframes btnPulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(124,58,237,0.35); }
+    50%       { box-shadow: 0 4px 32px rgba(124,58,237,0.55), 0 0 0 4px rgba(124,58,237,0.08); }
+  }
+  .btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+    transition: left 0.5s;
+  }
+  .btn:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 32px rgba(124,58,237,0.55);
+    animation: none;
+  }
+  .btn:hover::before { left: 100%; }
+  .btn:active { transform: scale(0.98); }
+  .btn svg { flex-shrink: 0; }
+
+  /* Footer */
+  .footer {
+    margin-top: 24px;
+    font-size: 0.72rem;
+    color: rgba(148,163,184,0.4);
+    letter-spacing: 0.05em;
+  }
+
+  /* Responsive */
+  @media (max-width: 400px) {
+    .card { padding: 36px 24px 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Particles -->
+<div class="particles" id="particles"></div>
+
+<!-- Card -->
+<div class="card">
+
+  <div class="avatar-wrap">
+    <div class="avatar-ring"></div>
+    <div class="avatar">ПЕ</div>
+  </div>
+
+  <h1 class="name">Павел Ежов</h1>
+
+  <p class="role">
+    Помогаю подросткам найти свой путь<br>
+    <span>Эксперт по профориентации школьников</span>
+  </p>
+
+  <div class="divider"></div>
+
+  <div class="socials">
+    <a class="social-link tg" href="https://t.me/bronzelit" target="_blank" rel="noopener" data-tip="Telegram">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.15 13.748l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.998.811z"/>
+      </svg>
+    </a>
+
+    <a class="social-link" href="mailto:masterlit63@gmail.com" target="_blank" rel="noopener" data-tip="Email"
+       style="--hover-bg:rgba(34,197,94,0.12);--hover-border:rgba(34,197,94,0.45);--hover-color:#4ade80;--hover-shadow:rgba(34,197,94,0.25);">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="4" width="20" height="16" rx="2"/>
+        <polyline points="2,4 12,13 22,4"/>
+      </svg>
+    </a>
+
+    <a class="social-link" href="https://t.me/bronzelit" target="_blank" rel="noopener" data-tip="Профориентация"
+       style="--hover-bg:rgba(251,191,36,0.12);--hover-border:rgba(251,191,36,0.4);--hover-color:#fbbf24;--hover-shadow:rgba(251,191,36,0.22);">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+        <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+      </svg>
+    </a>
+  </div>
+
+  <a class="btn" href="https://t.me/bronzelit" target="_blank" rel="noopener">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.15 13.748l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.998.811z"/>
+    </svg>
+    Написать мне
+  </a>
+
+  <p class="footer">© 2026 · Павел Ежов</p>
+
+</div>
+
+<script>
+  // Generate floating particles
+  const container = document.getElementById('particles');
+  const count = 28;
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.cssText = [
+      `left: ${Math.random() * 100}%`,
+      `--dur: ${6 + Math.random() * 8}s`,
+      `--delay: ${-Math.random() * 10}s`,
+      `--drift: ${(Math.random() - 0.5) * 80}px`,
+      `width: ${1 + Math.random() * 2}px`,
+      `height: ${1 + Math.random() * 2}px`,
+    ].join(';');
+    container.appendChild(p);
+  }
+
+  // Tilt effect on card
+  const card = document.querySelector('.card');
+  document.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const dx = (e.clientX - cx) / (window.innerWidth / 2);
+    const dy = (e.clientY - cy) / (window.innerHeight / 2);
+    card.style.transform = `perspective(800px) rotateY(${dx * 5}deg) rotateX(${-dy * 5}deg)`;
+  });
+  document.addEventListener('mouseleave', () => {
+    card.style.transform = 'perspective(800px) rotateY(0deg) rotateX(0deg)';
+    card.style.transition = 'transform 0.6s ease';
+  });
+  document.addEventListener('mousemove', () => {
+    card.style.transition = 'transform 0.1s ease';
+  });
+
+  // Touch: reset tilt
+  document.addEventListener('touchstart', () => {
+    card.style.transform = '';
+  }, { passive: true });
+</script>
+</body>
+</html>

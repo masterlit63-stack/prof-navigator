@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Павел Ежов — Эксперт по профориентации школьников</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --amber:  #f59e0b;
+    --amber2: #fbbf24;
+    --teal:   #0ea5e9;
+    --green:  #10b981;
+    --orange: #f97316;
+    --bg:     #080e1a;
+    --card:   #0f1923;
+    --border: rgba(255,255,255,0.07);
+    --text:   #f1f5f9;
+    --muted:  #94a3b8;
+  }
+
+  html, body { height: 100%; }
+
+  body {
+    background: var(--bg);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    padding: 24px 16px;
+  }
+
+  /* ── CARD ── */
+  .card {
+    width: min(460px, 96vw);
+    background: var(--card);
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow:
+      0 0 0 1px rgba(245,158,11,0.08),
+      0 32px 80px rgba(0,0,0,0.7);
+    animation: cardIn 0.8s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(32px) scale(0.96); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    padding: 36px 28px 32px;
+    background: linear-gradient(155deg, #12004a 0%, #0d1f44 45%, #001a2c 100%);
+    overflow: hidden;
+  }
+
+  /* Glow orbs */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(55px);
+    pointer-events: none;
+  }
+
+  /* Stars */
+  .star {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle var(--d,3s) var(--dl,0s) ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes twinkle {
+    0%,100% { opacity: var(--op,.4); }
+    50%      { opacity: 1; }
+  }
+
+  /* SVG constellation lines */
+  .constellation {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  /* Horizon glow path */
+  .hero-horizon {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 60px;
+    background: linear-gradient(to top, rgba(245,158,11,0.06), transparent);
+    pointer-events: none;
+  }
+
+  /* ── 3-COLUMN HERO ROW ── */
+  .hero-row {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  /* ── COMPASS (LEFT) ── */
+  .compass-wrap {
+    flex-shrink: 0;
+    width: 82px;
+    height: 82px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Outer glow ring */
+  .compass-glow {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245,158,11,0.18) 0%, transparent 70%);
+    animation: compassGlow 3s ease-in-out infinite;
+  }
+  @keyframes compassGlow {
+    0%,100% { opacity: 0.6; transform: scale(1); }
+    50%      { opacity: 1;   transform: scale(1.08); }
+  }
+
+  .compass-svg {
+    width: 82px;
+    height: 82px;
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 0 10px rgba(245,158,11,0.4));
+  }
+
+  /* Needle group — oscillates to simulate compass settling */
+  .compass-needle {
+    transform-origin: 50px 50px;
+    animation: needleSeek 5s ease-in-out infinite;
+  }
+  @keyframes needleSeek {
+    0%,100% { transform: rotate(0deg); }
+    20%      { transform: rotate(-12deg); }
+    45%      { transform: rotate(6deg); }
+    65%      { transform: rotate(-3deg); }
+    80%      { transform: rotate(1.5deg); }
+  }
+
+  /* Outer dial ring — slow rotation */
+  .compass-dial {
+    transform-origin: 50px 50px;
+    animation: dialSpin 60s linear infinite;
+  }
+  @keyframes dialSpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  /* ── NAME BLOCK (CENTER) ── */
+  .name-block {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+  }
+
+  .name {
+    font-size: clamp(1.3rem, 5vw, 1.75rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 6px;
+    background: linear-gradient(135deg, #fff 15%, var(--amber2) 50%, var(--teal) 90%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 16px rgba(245,158,11,0.3));
+  }
+
+  .tagline {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.5);
+    font-style: italic;
+    line-height: 1.45;
+    margin-bottom: 10px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(245,158,11,0.12);
+    border: 1px solid rgba(245,158,11,0.28);
+    color: var(--amber2);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 5px 12px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  /* ── PHOTO (RIGHT) ── */
+  .photo-wrap {
+    flex-shrink: 0;
+    width: 82px;
+    height: 82px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .photo-ring {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    background:
+      linear-gradient(var(--card), var(--card)) padding-box,
+      linear-gradient(135deg, var(--amber), var(--teal)) border-box;
+    animation: spin 7s linear infinite;
+    z-index: 1;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .photo {
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+    border: 3px solid var(--bg);
+    box-shadow: 0 0 24px rgba(245,158,11,0.25), 0 8px 32px rgba(0,0,0,0.5);
+  }
+  .photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .photo-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1a0060, #003d6b);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--amber2);
+    letter-spacing: -1px;
+  }
+
+  /* ── BODY ── */
+  .body {
+    padding: 26px 28px 32px;
+  }
+
+  /* Stats */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .stat {
+    text-align: center;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 13px;
+    padding: 13px 6px;
+    transition: border-color 0.2s;
+  }
+  .stat:hover { border-color: rgba(245,158,11,0.28); }
+  .stat-val {
+    font-size: 1.45rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 4px;
+    background: linear-gradient(135deg, var(--amber), var(--amber2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .stat-label {
+    font-size: 0.65rem;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(245,158,11,0.2), rgba(14,165,233,0.15), transparent);
+    margin-bottom: 20px;
+  }
+
+  /* Steps */
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 13px;
+  }
+  .steps-label { color: var(--amber); }
+  .tags-label  { color: var(--teal); margin-top: 20px; }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 4px;
+  }
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .step:last-child { border-bottom: none; }
+  .step-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, var(--orange), var(--amber));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #fff;
+    flex-shrink: 0;
+    margin-top: 1px;
+    box-shadow: 0 3px 10px rgba(249,115,22,0.35);
+  }
+  .step-text strong {
+    display: block;
+    font-size: 0.86rem;
+    color: var(--text);
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .step-text span {
+    font-size: 0.76rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* Tags */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 22px;
+  }
+  .tag {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(14,165,233,0.08);
+    border: 1px solid rgba(14,165,233,0.18);
+    color: rgba(255,255,255,0.7);
+    font-size: 0.76rem;
+    padding: 5px 11px;
+    border-radius: 7px;
+    transition: all 0.2s;
+  }
+  .tag:hover { background: rgba(14,165,233,0.15); border-color: rgba(14,165,233,0.35); color: #fff; }
+  .tag-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
+
+  /* Contacts */
+  .contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .contact {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 11px;
+    color: var(--muted);
+    font-size: 0.82rem;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .contact:hover {
+    background: rgba(255,255,255,0.07);
+    border-color: rgba(255,255,255,0.12);
+    color: var(--text);
+  }
+  .contact-icon { color: var(--amber); flex-shrink: 0; }
+  .contact-tag {
+    margin-left: auto;
+    font-size: 0.62rem;
+    letter-spacing: 0.07em;
+    font-weight: 700;
+    color: rgba(255,255,255,0.18);
+  }
+
+  /* CTA */
+  .btn-row {
+    display: flex;
+    gap: 10px;
+  }
+  .btn-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 14px 18px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #c05700, var(--orange), var(--amber));
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    box-shadow: 0 4px 20px rgba(249,115,22,0.4);
+    animation: btnGlow 3s ease-in-out infinite;
+  }
+  @keyframes btnGlow {
+    0%,100% { box-shadow: 0 4px 20px rgba(249,115,22,0.4); }
+    50%      { box-shadow: 0 4px 32px rgba(249,115,22,0.65), 0 0 0 4px rgba(249,115,22,0.08); }
+  }
+  .btn-main:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 32px rgba(249,115,22,0.6);
+    animation: none;
+  }
+  .btn-email {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 17px;
+    border-radius: 13px;
+    background: rgba(14,165,233,0.1);
+    border: 1px solid rgba(14,165,233,0.2);
+    color: var(--teal);
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+  .btn-email:hover {
+    background: rgba(14,165,233,0.18);
+    border-color: rgba(14,165,233,0.4);
+    transform: translateY(-2px);
+  }
+
+  .footer {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.13);
+    letter-spacing: 0.07em;
+  }
+
+  /* Mobile: compact compass & photo */
+  @media (max-width: 380px) {
+    .compass-wrap, .photo-wrap { width: 66px; height: 66px; }
+    .compass-svg { width: 66px; height: 66px; }
+    .photo { width: 66px; height: 66px; }
+    .hero-row { gap: 10px; }
+    .body { padding: 22px 20px 28px; }
+  }
+</style>
+</head>
+<body>
+<div class="card">
+
+  <!-- ══ HERO ══ -->
+  <div class="hero">
+
+    <!-- Background orbs -->
+    <div class="orb" style="width:180px;height:180px;background:rgba(245,158,11,0.1);top:-60px;left:-40px;"></div>
+    <div class="orb" style="width:160px;height:160px;background:rgba(14,165,233,0.09);bottom:-50px;right:-30px;"></div>
+
+    <!-- Stars (generated by JS) -->
+    <div id="stars-container" style="position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;"></div>
+
+    <!-- Constellation SVG -->
+    <svg style="position:absolute;inset:0;pointer-events:none;overflow:hidden;" viewBox="0 0 460 200"
+         xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <g opacity="0.1" stroke="#fbbf24" stroke-width="0.7" fill="none">
+        <line x1="120" y1="20"  x2="200" y2="45"/>
+        <line x1="200" y1="45" x2="260" y2="15"/>
+        <line x1="260" y1="15" x2="340" y2="40"/>
+        <line x1="50"  y1="140" x2="110" y2="110"/>
+        <line x1="350" y1="150" x2="420" y2="120"/>
+      </g>
+      <g fill="#fbbf24" opacity="0.22">
+        <circle cx="120" cy="20"  r="1.8"/>
+        <circle cx="200" cy="45"  r="2.2"/>
+        <circle cx="260" cy="15"  r="2.5"/>
+        <circle cx="340" cy="40"  r="1.8"/>
+        <circle cx="50"  cy="140" r="1.8"/>
+        <circle cx="110" cy="110" r="2"/>
+        <circle cx="350" cy="150" r="1.8"/>
+        <circle cx="420" cy="120" r="2"/>
+      </g>
+      <!-- Path toward horizon (career path) -->
+      <g opacity="0.07">
+        <path d="M 100 200 Q 200 130 230 80" stroke="#fbbf24" stroke-width="1.2" fill="none" stroke-dasharray="5 4"/>
+        <path d="M 360 200 Q 260 130 230 80" stroke="#0ea5e9" stroke-width="1.2" fill="none" stroke-dasharray="5 4"/>
+        <ellipse cx="230" cy="80" rx="50" ry="10" fill="#fbbf24" opacity="0.5"/>
+      </g>
+    </svg>
+
+    <div class="hero-horizon"></div>
+
+    <!-- ── 3-COLUMN ROW ── -->
+    <div class="hero-row">
+
+      <!-- LEFT: COMPASS -->
+      <div class="compass-wrap">
+        <div class="compass-glow"></div>
+        <!--
+          Живой SVG-компас: символ ориентации и выбора пути.
+          Внешнее кольцо с делениями медленно вращается.
+          Стрелка осциллирует — как настоящий компас, ищущий север.
+        -->
+        <svg class="compass-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="cgBg" cx="50%" cy="50%" r="50%">
+              <stop offset="0%"   stop-color="#1a0050"/>
+              <stop offset="100%" stop-color="#000c1f"/>
+            </radialGradient>
+            <radialGradient id="cgCenter" cx="50%" cy="50%" r="50%">
+              <stop offset="0%"   stop-color="#fde68a"/>
+              <stop offset="100%" stop-color="#f59e0b"/>
+            </radialGradient>
+            <filter id="needleGlow">
+              <feGaussianBlur stdDeviation="1.2" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <!-- Background circle -->
+          <circle cx="50" cy="50" r="48" fill="url(#cgBg)"/>
+          <circle cx="50" cy="50" r="48" fill="none" stroke="rgba(245,158,11,0.35)" stroke-width="1.5"/>
+
+          <!-- Outer dial with tick marks — rotates slowly -->
+          <g class="compass-dial">
+            <!-- 36 small ticks every 10° -->
+            <g stroke="rgba(245,158,11,0.4)" stroke-width="0.8">
+              <line x1="50" y1="4"  x2="50" y2="10"/>
+              <line x1="50" y1="4"  x2="50" y2="10" transform="rotate(10,50,50)"/>
+              <line x1="50" y1="4"  x2="50" y2="10" transform="rotate(20,50,50)"/>
+              <line x1="50" y1="4"  x2="50" y2="10" transform="rotate(30,50,50)"/>
+              <line x1="50" y1="4"  x2="50" y2="10" transform="rotate(40,50,50)"/>
+              <line x1="50" y1="4"  x2="50" y2="10" transform="rotate(50,50,50)"/>
+              <line x1="50" y1="4"  x2="50" y2="10" transform="rotate(60,50,50)"/>
+              <line x1="50" y1="4"  x2="50" y2="10" transform="rotate(70,50,50)"/>
+              <line x1="50" y1="4"  x2="50" y2="10" transform="rotate(80,50,50)"/>
+              <line x1="50" y1="4"  x2="50" y2="10" transform="rotate(100,50,50)"/>
+              <line x1="50" y1="4"  x2="50" y2="10" transform="rotate(110,50,50)"/>
+              <line x1="50" y1="4"  x2="50" y2="10" transform="rotate(120,50,50)"/>
+              <line x1="50" y1="4"  x2="50" y2="10" transform="rotate(130,50,50)"/>
+              <line x1="50" y1="4"  x2="50" y2="10" transform="rotate(140,50,50)"/>
+              <line x1="50" y1="4"  x2="50" y2="10" transform="rotate(150,50,50)"/>
+              <line x1="50" y1="4"  x2="50" y2="10" transform="rotate(160,50,50)"/>
+              <line x1="50" y1="4"  x2="50" y2="10" transform="rotate(170,50,50)"/>
+              <line x1="50" y1="4"  x2="50" y2="10" transform="rotate(190,50,50)"/>
+              <line x1="50" y1="4"  x2="50" y2="10" transform="rotate(200,50,50)"/>
+              <line x1="50" y1="4"  x2="50" y2="10" transform="rotate(210,50,50)"/>
+              <line x1="50" y1="4"  x2="50" y2="10" transform="rotate(220,50,50)"/>
+              <line x1="50" y1="4"  x2="50" y2="10" transform="rotate(230,50,50)"/>
+              <line x1="50" y1="4"  x2="50" y2="10" transform="rotate(240,50,50)"/>
+              <line x1="50" y1="4"  x2="50" y2="10" transform="rotate(250,50,50)"/>
+              <line x1="50" y1="4"  x2="50" y2="10" transform="rotate(260,50,50)"/>
+              <line x1="50" y1="4"  x2="50" y2="10" transform="rotate(280,50,50)"/>
+              <line x1="50" y1="4"  x2="50" y2="10" transform="rotate(290,50,50)"/>
+              <line x1="50" y1="4"  x2="50" y2="10" transform="rotate(300,50,50)"/>
+              <line x1="50" y1="4"  x2="50" y2="10" transform="rotate(310,50,50)"/>
+              <line x1="50" y1="4"  x2="50" y2="10" transform="rotate(320,50,50)"/>
+              <line x1="50" y1="4"  x2="50" y2="10" transform="rotate(330,50,50)"/>
+              <line x1="50" y1="4"  x2="50" y2="10" transform="rotate(340,50,50)"/>
+              <line x1="50" y1="4"  x2="50" y2="10" transform="rotate(350,50,50)"/>
+            </g>
+            <!-- Cardinal big ticks -->
+            <g stroke="#f59e0b" stroke-width="1.5">
+              <line x1="50" y1="3"  x2="50" y2="13"/>
+              <line x1="50" y1="3"  x2="50" y2="13" transform="rotate(90,50,50)"/>
+              <line x1="50" y1="3"  x2="50" y2="13" transform="rotate(180,50,50)"/>
+              <line x1="50" y1="3"  x2="50" y2="13" transform="rotate(270,50,50)"/>
+            </g>
+          </g>
+
+          <!-- Inner decorative ring -->
+          <circle cx="50" cy="50" r="36" fill="none" stroke="rgba(245,158,11,0.15)" stroke-width="0.8"/>
+          <circle cx="50" cy="50" r="28" fill="rgba(0,0,0,0.3)" stroke="rgba(14,165,233,0.2)" stroke-width="0.8"/>
+
+          <!-- Cardinal labels (static) -->
+          <text x="50" y="21"  text-anchor="middle" font-size="7.5" font-weight="bold" fill="#fbbf24" letter-spacing="0">С</text>
+          <text x="50" y="87"  text-anchor="middle" font-size="7.5" font-weight="bold" fill="rgba(255,255,255,0.35)">Ю</text>
+          <text x="82" y="53"  text-anchor="middle" font-size="7.5" font-weight="bold" fill="rgba(255,255,255,0.35)">В</text>
+          <text x="18" y="53"  text-anchor="middle" font-size="7.5" font-weight="bold" fill="rgba(255,255,255,0.35)">З</text>
+
+          <!-- Compass rose petals (8-pointed) -->
+          <g fill="none" opacity="0.25">
+            <polygon points="50,26 47,50 50,46 53,50" fill="rgba(245,158,11,0.6)"/>
+            <polygon points="50,74 47,50 50,54 53,50" fill="rgba(255,255,255,0.25)"/>
+            <polygon points="74,50 50,47 54,50 50,53" fill="rgba(255,255,255,0.2)"/>
+            <polygon points="26,50 50,47 46,50 50,53" fill="rgba(255,255,255,0.2)"/>
+            <!-- Diagonal petals -->
+            <polygon points="69,31 50,47 53,50 55,47" fill="rgba(245,158,11,0.2)" transform="rotate(45,50,50)"/>
+            <polygon points="69,31 50,47 53,50 55,47" fill="rgba(245,158,11,0.2)" transform="rotate(135,50,50)"/>
+            <polygon points="69,31 50,47 53,50 55,47" fill="rgba(245,158,11,0.2)" transform="rotate(225,50,50)"/>
+            <polygon points="69,31 50,47 53,50 55,47" fill="rgba(245,158,11,0.2)" transform="rotate(315,50,50)"/>
+          </g>
+
+          <!-- Needle (oscillates) -->
+          <g class="compass-needle" filter="url(#needleGlow)">
+            <!-- North point (amber/gold) -->
+            <polygon points="50,18 46.5,50 50,44 53.5,50" fill="#fbbf24"/>
+            <!-- South point (dim) -->
+            <polygon points="50,82 46.5,50 50,56 53.5,50" fill="rgba(255,255,255,0.22)"/>
+          </g>
+
+          <!-- Center pivot -->
+          <circle cx="50" cy="50" r="5.5" fill="url(#cgCenter)"/>
+          <circle cx="50" cy="50" r="2.5" fill="#fff" opacity="0.9"/>
+          <circle cx="50" cy="50" r="1" fill="#1a0050"/>
+        </svg>
+      </div>
+
+      <!-- CENTER: NAME -->
+      <div class="name-block">
+        <h1 class="name">Павел Ежов</h1>
+        <p class="tagline">«Помогаю подросткам<br>найти свой путь»</p>
+        <div class="badge">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="12" cy="12" r="10"/>
+            <polygon points="16.24,7.76 14.12,14.12 7.76,16.24 9.88,9.88"/>
+          </svg>
+          Эксперт по профориентации
+        </div>
+      </div>
+
+      <!-- RIGHT: PHOTO -->
+      <div class="photo-wrap">
+        <div class="photo-ring"></div>
+        <div class="photo">
+          <!--
+            ФОТО: положите свой файл в эту же папку
+            и замените заглушку ниже на:
+            <img src="photo.jpg" alt="Павел Ежов">
+          -->
+          <img src="photo.jpg" alt="Павел Ежов"
+               onerror="this.style.display='none'; document.getElementById('photo-fb').style.display='flex'">
+          <div id="photo-fb" class="photo-placeholder" style="display:none">ПЕ</div>
+        </div>
+      </div>
+
+    </div>
+    <!-- /hero-row -->
+  </div>
+  <!-- /hero -->
+
+  <!-- ══ BODY ══ -->
+  <div class="body">
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-val">500+</div>
+        <div class="stat-label">учеников<br>нашли путь</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">5+</div>
+        <div class="stat-label">лет<br>опыта</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">98%</div>
+        <div class="stat-label">поступили<br>в вуз мечты</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Steps -->
+    <div class="section-label steps-label">Как я помогаю</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <strong>Узнай свои сильные стороны</strong>
+          <span>Профориентационное тестирование — найдём то, в чём ты лучший</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <strong>Получи карту своего пути</strong>
+          <span>AI-сервис разработает твою личную карту профессионального пути</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          <strong>Получи конкретный план</strong>
+          <span>Профессия, вуз, шаги к поступлению — всё чётко и понятно</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tags -->
+    <div class="section-label tags-label">Работаю с:</div>
+    <div class="tags">
+      <div class="tag"><div class="tag-dot"></div>Выбор профессии</div>
+      <div class="tag"><div class="tag-dot"></div>Выбор вуза</div>
+      <div class="tag"><div class="tag-dot"></div>Тестирование</div>
+      <div class="tag"><div class="tag-dot"></div>Школьники 8–11 кл.</div>
+      <div class="tag"><div class="tag-dot"></div>Родители</div>
+    </div>
+
+    <!-- Contacts -->
+    <div class="contacts">
+      <a class="contact" href="https://t.me/bronzelit" target="_blank" rel="noopener">
+        <svg class="contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.15 13.748l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.998.811z"/>
+        </svg>
+        @bronzelit
+        <span class="contact-tag">TELEGRAM</span>
+      </a>
+      <a class="contact" href="mailto:masterlit63@gmail.com" target="_blank" rel="noopener">
+        <svg class="contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="2"/>
+          <polyline points="2,4 12,13 22,4"/>
+        </svg>
+        masterlit63@gmail.com
+        <span class="contact-tag">EMAIL</span>
+      </a>
+    </div>
+
+    <!-- CTA -->
+    <div class="btn-row">
+      <a class="btn-main" href="https://t.me/bronzelit" target="_blank" rel="noopener">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.15 13.748l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.998.811z"/>
+        </svg>
+        Получить разбор бесплатно
+      </a>
+      <a class="btn-email" href="mailto:masterlit63@gmail.com" target="_blank" rel="noopener">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="2"/>
+          <polyline points="2,4 12,13 22,4"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="footer">© 2026 · Павел Ежов · Помогаю найти свой путь</div>
+  </div>
+
+</div>
+
+<script>
+  // Stars
+  const sc = document.getElementById('stars-container');
+  for (let i = 0; i < 30; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const sz = 1 + Math.random() * 1.8;
+    s.style.cssText = [
+      `width:${sz}px`, `height:${sz}px`,
+      `left:${Math.random()*100}%`, `top:${Math.random()*100}%`,
+      `--op:${0.2 + Math.random()*0.6}`,
+      `--d:${2 + Math.random()*4}s`,
+      `--dl:${-Math.random()*5}s`,
+    ].join(';');
+    sc.appendChild(s);
+  }
+
+  // Card tilt on mouse
+  const card = document.querySelector('.card');
+  document.addEventListener('mousemove', e => {
+    const r  = card.getBoundingClientRect();
+    const dx = (e.clientX - (r.left + r.width  / 2)) / (window.innerWidth  / 2);
+    const dy = (e.clientY - (r.top  + r.height / 2)) / (window.innerHeight / 2);
+    card.style.transform = `perspective(900px) rotateY(${dx*4}deg) rotateX(${-dy*4}deg)`;
+    card.style.transition = 'transform 0.1s ease';
+  });
+  document.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+    card.style.transition = 'transform 0.7s ease';
+  });
+</script>
+</body>
+</html>
